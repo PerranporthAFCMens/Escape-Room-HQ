@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escape Room HQ</title>
+<script>const p=location.pathname;const base=document.createElement("base");base.href=p.endsWith("/index.html")?p.slice(0,-10):p.endsWith("/")?p:p+"/";document.head.append(base);</script>
+<meta name="description" content="Four interactive escape rooms for a family game night.">
+
+</head>
+<body>
+<div id="app"></div>
+<dialog id="zoom"><div class="zoomTop"><button id="closeZoom" class="secondary">Close enlarged clue</button></div><img id="zoomImage" alt="Enlarged evidence"></dialog>
+<script>
+const mission = new URLSearchParams(location.search).get('mission');
+const isHotel = mission === 'hotel';
+const isReel = mission === 'reel';
+const stylesheet = document.createElement('link');
+stylesheet.rel = 'stylesheet';
+stylesheet.href = isHotel ? 'hotel/hotel.css?v=3' : isReel ? 'case/case.css?v=7' : 'style.css?v=8';
+document.head.append(stylesheet);
+if (isHotel) {
+ document.title = 'The Midnight Heist | Escape Room HQ';
+ document.getElementById('zoom').outerHTML = '<dialog id="hotelModal"></dialog>';
+} else if (isReel) {
+  document.title = 'The Vanishing Reel | Escape Room HQ';
+  document.getElementById('zoom').outerHTML = '<dialog id="dialog"><div id="dialogContent"></div></dialog>';
+}
+const gameScript = document.createElement('script');
+gameScript.src = isHotel ? 'hotel/hotel.js?v=4' : isReel ? 'case/case.js?v=7' : 'game.js?v=9';
+document.body.append(gameScript);
+</script>
+</body>
+</html>
