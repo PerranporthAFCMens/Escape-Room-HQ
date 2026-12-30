@@ -16,7 +16,7 @@ const isHotel = mission === 'hotel';
 const isReel = mission === 'reel';
 const stylesheet = document.createElement('link');
 stylesheet.rel = 'stylesheet';
-stylesheet.href = isHotel ? 'hotel/hotel.css?v=3' : isReel ? 'case/case.css?v=7' : 'style.css?v=8';
+stylesheet.href = isHotel ? 'hotel/hotel.css?v=5' : isReel ? 'case/case.css?v=7' : 'style.css?v=8';
 document.head.append(stylesheet);
 if (isHotel) {
  document.title = 'The Midnight Heist | Escape Room HQ';
@@ -26,7 +26,7 @@ if (isHotel) {
   document.getElementById('zoom').outerHTML = '<dialog id="dialog"><div id="dialogContent"></div></dialog>';
 }
 const gameScript = document.createElement('script');
-gameScript.src = isHotel ? 'hotel/hotel.js?v=4' : isReel ? 'case/case.js?v=7' : 'game.js?v=9';
+gameScript.src = isHotel ? 'hotel/hotel.js?v=5' : isReel ? 'case/case.js?v=7' : 'game.js?v=9';
 document.body.append(gameScript);
 </script>
 </body>
